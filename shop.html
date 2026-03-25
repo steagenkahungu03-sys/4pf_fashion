@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Shop - 4pf_fashion</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+<img src="images/logo.png" class="logo" alt="4pf_fashion logo">
+<nav>
+    <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="shop.html">Shop</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+    </ul>
+</nav>
+</header>
+
+<div id="mini-cart" class="mini-cart">
+<h3>Your Cart</h3>
+<ul id="cart-items"></ul>
+<p>Total: Ksh <span id="cart-total">0</span></p>
+<button onclick="toggleCart()">Close</button>
+</div>
+
+<div class="cart-btn" onclick="toggleCart()">Cart (<span id="cart-count">0</span>)</div>
+
+<section class="products">
+    <!-- JACKETS -->
+    <div class="card"><img src="images/prada-grey.jpg" alt="Prada Jacket Grey"><p>Prada Jacket Grey - Ksh 7500</p><button onclick="addToCart('Prada Jacket Grey',7500)">Add to Cart</button></div>
+    <div class="card"><img src="images/prada-brown.jpg" alt="Prada Jacket Brown"><p>Prada Jacket Brown - Ksh 8500</p><button onclick="addToCart('Prada Jacket Brown',8500)">Add to Cart</button></div>
+    <div class="card"><img src="images/northface-gucci.jpg" alt="North Face Gucci"><p>North Face Gucci - Ksh 13500</p><button onclick="addToCart('North Face Gucci',13500)">Add to Cart</button></div>
+    <div class="card"><img src="images/northface1.jpg" alt="North Face 1"><p>North Face 1 - Ksh 4500</p><button onclick="addToCart('North Face 1',4500)">Add to Cart</button></div>
+    <div class="card"><img src="images/northface2.jpg" alt="North Face 2"><p>North Face 2 - Ksh 4500</p><button onclick="addToCart('North Face 2',4500)">Add to Cart</button></div>
+    <div class="card"><img src="images/nike-hoodie.jpg" alt="Nike Hoodie"><p>Nike Hoodie - Ksh 6500</p><button onclick="addToCart('Nike Hoodie',6500)">Add to Cart</button></div>
+    <div class="card"><img src="images/lv-hoodie.jpg" alt="Louis Vuitton Hoodie White"><p>Louis Vuitton Hoodie White - Ksh 3500</p><button onclick="addToCart('Louis Vuitton Hoodie White',3500)">Add to Cart</button></div>
+    <div class="card"><img src="images/lv-fleece.jpg" alt="Louis Vuitton Fleece Jacket"><p>Louis Vuitton Fleece Jacket - Ksh 4000</p><button onclick="addToCart('Louis Vuitton Fleece Jacket',4000)">Add to Cart</button></div>
+
+    <!-- SHOES -->
+    <div class="card"><img src="images/newbalance530.jpg" alt="New Balance 530"><p>New Balance 530 - Ksh 3300</p><button onclick="addToCart('New Balance 530',3300)">Add to Cart</button></div>
+    <div class="card"><img src="images/newbalance550.jpg" alt="New Balance 550"><p>New Balance 550 - Ksh 3500</p><button onclick="addToCart('New Balance 550',3500)">Add to Cart</button></div>
+    <div class="card"><img src="images/newbalance9060.jpg" alt="New Balance 9060"><p>New Balance 9060 - Ksh 3850</p><button onclick="addToCart('New Balance 9060',3850)">Add to Cart</button></div>
+    <div class="card"><img src="images/newbalance1000.jpg" alt="New Balance 1000"><p>New Balance 1000 - Ksh 3500</p><button onclick="addToCart('New Balance 1000',3500)">Add to Cart</button></div>
+    <div class="card"><img src="images/timberland-lv.jpg" alt="Timberland Louis Vuitton"><p>Timberland Louis Vuitton - Ksh 4800</p><button onclick="addToCart('Timberland Louis Vuitton',4800)">Add to Cart</button></div>
+    <div class="card"><img src="images/custom-airforce.jpg" alt="Custom Airforce"><p>Custom Airforce - Ksh 3300</p><button onclick="addToCart('Custom Airforce',3300)">Add to Cart</button></div>
+    <div class="card"><img src="images/airforce-low-cactus.jpg" alt="Airforce Low Cactus Plant Flea Market"><p>Airforce Low Cactus Plant Flea Market - Ksh 3800</p><button onclick="addToCart('Airforce Low Cactus Plant Flea Market',3800)">Add to Cart</button></div>
+    <div class="card"><img src="images/airforce-plain.jpg" alt="Plain Airforce"><p>Plain Airforce - Ksh 2100</p><button onclick="addToCart('Plain Airforce',2100)">Add to Cart</button></div>
+    <div class="card"><img src="images/jordan3.jpg" alt="Jordan 3"><p>Jordan 3 - Ksh 3500</p><button onclick="addToCart('Jordan 3',3500)">Add to Cart</button></div>
+    <div class="card"><img src="images/jordan4.jpg" alt="Jordan 4"><p>Jordan 4 - Ksh 3300</p><button onclick="addToCart('Jordan 4',3300)">Add to Cart</button></div>
+</section>
+
+<script>
+let cart=[];
+function addToCart(name,price){cart.push({name,price});updateCartDisplay();showCart();}
+function removeFromCart(index){cart.splice(index,1);updateCartDisplay();}
+function updateCartDisplay(){
+    const items=document.getElementById('cart-items'),count=document.getElementById('cart-count'),total=document.getElementById('cart-total');
+    items.innerHTML='';let sum=0;
+    cart.forEach((i,index)=>{
+        const li=document.createElement('li');li.textContent=`${i.name} - Ksh ${i.price}`;
+        const btn=document.createElement('button');btn.textContent='Remove';btn.onclick=()=>removeFromCart(index);li.appendChild(btn);
+        items.appendChild(li);sum+=i.price;
+    });
+    count.textContent=cart.length;total.textContent=sum;
+}
+function toggleCart(){document.getElementById('mini-cart').classList.toggle('show');}
+function showCart(){const e=document.getElementById('mini-cart');e.classList.add('show');setTimeout(()=>{e.classList.remove('show');},5000);}
+</script>
+
+</body>
+</html>
